@@ -14,7 +14,7 @@ jobs:
         id: setup-haskell
         with:
           ghc-version: 9.8.4
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v5
         id: restore-cache
         with:
           path: |
@@ -23,7 +23,7 @@ jobs:
           key: cabal-${{ runner.os }}-${{ steps.setup-haskell.outputs.ghc-version }}-${{ hashFiles('./cabal.project.freeze') }}
           restore-keys: cabal-${{ runner.os }}-${{ steps.setup-haskell.outputs.ghc-version }}-
       - run: cabal build --only-dependencies
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v5
         if: steps.restore-cache.outputs.cache-hit != 'true'
         with:
           path: |
